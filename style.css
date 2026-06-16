@@ -1,0 +1,476 @@
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(
+        135deg,
+        #2193b0,
+        #6dd5ed
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    transition:0.4s ease;
+}
+
+/* CONTAINER */
+
+.container{
+    width:100%;
+    max-width:1100px;
+
+    background:rgba(
+        255,
+        255,
+        255,
+        0.15
+    );
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    box-shadow:
+    0 10px 30px rgba(
+        0,
+        0,
+        0,
+        0.2
+    );
+
+    text-align:center;
+}
+
+/* HEADER */
+
+h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-size:1.1rem;
+    margin-bottom:25px;
+    opacity:0.9;
+}
+
+/* THEME BUTTON */
+
+.theme-btn{
+    position:fixed;
+
+    top:20px;
+    right:20px;
+
+    border:none;
+
+    padding:12px 18px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    transition:0.3s;
+}
+
+.theme-btn:hover{
+    transform:scale(1.05);
+}
+
+/* DIFFICULTY */
+
+.difficulty-section{
+    margin-bottom:30px;
+}
+
+.difficulty-section h2{
+    margin-bottom:10px;
+}
+
+select{
+    padding:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    margin-right:10px;
+}
+
+#startGame{
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fit,
+        minmax(180px,1fr)
+    );
+
+    gap:15px;
+
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    transition:0.3s;
+
+    box-shadow:
+    0 5px 15px rgba(
+        0,
+        0,
+        0,
+        0.1
+    );
+}
+
+.card:hover{
+    transform:
+    translateY(-5px);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:1.8rem;
+    font-weight:bold;
+}
+
+/* INPUT SECTION */
+
+.guess-section{
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-bottom:25px;
+}
+
+#guessInput{
+    width:250px;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:1rem;
+}
+
+.guess-section button{
+    padding:12px 18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    transition:0.3s;
+}
+
+.guess-section button:hover{
+    transform:scale(1.05);
+}
+
+/* MESSAGE */
+
+.message-box{
+    margin:25px 0;
+}
+
+#message{
+    margin-bottom:10px;
+}
+
+#temperature{
+    font-size:1.2rem;
+    font-weight:bold;
+}
+
+/* HISTORY */
+
+.history{
+    margin-top:20px;
+}
+
+#guessHistory{
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:10px;
+
+    list-style:none;
+
+    margin-top:15px;
+}
+
+#guessHistory li{
+    background:white;
+
+    padding:10px 15px;
+
+    border-radius:25px;
+
+    font-weight:bold;
+}
+
+/* SCORE + ACHIEVEMENTS */
+
+.best-score,
+.achievements,
+.game-stats{
+    background:white;
+
+    margin-top:20px;
+
+    padding:20px;
+
+    border-radius:20px;
+}
+
+.best-score p{
+    font-size:2rem;
+    font-weight:bold;
+}
+
+#achievementList{
+    list-style:none;
+    margin-top:10px;
+}
+
+#achievementList li{
+    padding:8px;
+    font-weight:bold;
+}
+
+/* STATISTICS */
+
+.game-stats p{
+    margin-top:10px;
+}
+
+/* WIN SCREEN */
+
+.win-screen{
+    margin-top:25px;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    animation:pop 0.5s ease;
+}
+
+@keyframes pop{
+
+    from{
+        opacity:0;
+        transform:scale(0.7);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.hidden{
+    display:none;
+}
+
+.win-screen p{
+    margin:10px 0;
+}
+
+#playAgain{
+    margin-top:15px;
+}
+
+/* BUTTONS */
+
+button{
+    background:#4caf50;
+    color:white;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+button:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+}
+
+/* RESTART BUTTON */
+
+.restart-btn{
+    margin-top:25px;
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:25px;
+    opacity:0.8;
+}
+
+/* DARK MODE */
+
+.dark{
+    background:
+    linear-gradient(
+        135deg,
+        #0f2027,
+        #203a43,
+        #2c5364
+    );
+
+    color:white;
+}
+
+.dark .container{
+    background:
+    rgba(
+        0,
+        0,
+        0,
+        0.25
+    );
+}
+
+.dark .card,
+.dark .best-score,
+.dark .achievements,
+.dark .game-stats,
+.dark .win-screen,
+.dark #guessHistory li{
+    background:#2f3542;
+    color:white;
+}
+
+/* DIFFICULTY THEMES */
+
+.easy-theme{
+    background:
+    linear-gradient(
+        135deg,
+        #11998e,
+        #38ef7d
+    );
+}
+
+.medium-theme{
+    background:
+    linear-gradient(
+        135deg,
+        #2193b0,
+        #6dd5ed
+    );
+}
+
+.hard-theme{
+    background:
+    linear-gradient(
+        135deg,
+        #cb2d3e,
+        #ef473a
+    );
+}
+
+/* CONFETTI CANVAS */
+
+#confettiCanvas{
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    pointer-events:none;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .guess-section{
+        flex-direction:column;
+    }
+
+    #guessInput{
+        width:100%;
+    }
+
+    .guess-section button{
+        width:100%;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+}

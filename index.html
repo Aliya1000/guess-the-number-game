@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess The Number 🎮</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-btn">
+        🌙 Dark Mode
+    </button>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+            <h1>🎮 Guess The Number</h1>
+            <p class="subtitle">
+                Test your luck and logic!
+            </p>
+        </header>
+
+        <!-- Difficulty -->
+        <section class="difficulty-section">
+
+            <h2>Select Difficulty</h2>
+
+            <select id="difficulty">
+
+                <option value="easy">
+                    Easy (1 - 50)
+                </option>
+
+                <option value="medium" selected>
+                    Medium (1 - 100)
+                </option>
+
+                <option value="hard">
+                    Hard (1 - 500)
+                </option>
+
+            </select>
+
+            <button id="startGame">
+                ▶ Start Game
+            </button>
+
+        </section>
+
+        <!-- Stats -->
+        <section class="stats">
+
+            <div class="card">
+                <h3>⏱ Timer</h3>
+                <p id="timer">0s</p>
+            </div>
+
+            <div class="card">
+                <h3>🔢 Attempts</h3>
+                <p id="attempts">0</p>
+            </div>
+
+            <div class="card">
+                <h3>❤️ Lives</h3>
+                <p id="lives">0</p>
+            </div>
+
+            <div class="card">
+                <h3>🏆 Score</h3>
+                <p id="score">100</p>
+            </div>
+
+        </section>
+
+        <!-- Input Area -->
+        <section class="guess-section">
+
+            <input
+                type="number"
+                id="guessInput"
+                placeholder="Enter your guess"
+            >
+
+            <button id="guessBtn">
+                🎯 Guess
+            </button>
+
+            <button id="hintBtn">
+                💡 Hint
+            </button>
+
+        </section>
+
+        <!-- Messages -->
+        <section class="message-box">
+
+            <h2 id="message">
+                Select difficulty and click Start Game
+            </h2>
+
+            <p id="temperature"></p>
+
+        </section>
+
+        <!-- Guess History -->
+        <section class="history">
+
+            <h2>📜 Previous Guesses</h2>
+
+            <ul id="guessHistory">
+
+            </ul>
+
+        </section>
+
+        <!-- Best Score -->
+        <section class="best-score">
+
+            <h2>🥇 Best Score</h2>
+
+            <p id="bestScore">
+                0
+            </p>
+
+        </section>
+
+        <!-- Achievements -->
+        <section class="achievements">
+
+            <h2>🏅 Achievements</h2>
+
+            <ul id="achievementList">
+
+            </ul>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="game-stats">
+
+            <h2>📊 Statistics</h2>
+
+            <p>
+                Games Played:
+                <span id="gamesPlayed">0</span>
+            </p>
+
+            <p>
+                Games Won:
+                <span id="gamesWon">0</span>
+            </p>
+
+            <p>
+                Average Attempts:
+                <span id="avgAttempts">0</span>
+            </p>
+
+        </section>
+
+        <!-- Win Screen -->
+        <section
+            id="winScreen"
+            class="win-screen hidden"
+        >
+
+            <h2>
+                🎉 Congratulations!
+            </h2>
+
+            <p id="finalNumber"></p>
+
+            <p id="finalAttempts"></p>
+
+            <p id="finalScore"></p>
+
+            <p id="finalTime"></p>
+
+            <p id="earnedAchievement"></p>
+
+            <button id="playAgain">
+                🔄 Play Again
+            </button>
+
+        </section>
+
+        <!-- Restart -->
+        <button
+            id="restartBtn"
+            class="restart-btn"
+        >
+            🔄 Restart Game
+        </button>
+
+        <!-- Footer -->
+        <footer>
+
+            <p>
+                Made with ❤️ using
+                HTML, CSS & JavaScript
+            </p>
+
+        </footer>
+
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Audio Files -->
+
+    <audio
+        id="clickSound"
+        src="sounds/click.mp3"
+        preload="auto">
+    </audio>
+
+    <audio
+        id="wrongSound"
+        src="sounds/wrong.mp3"
+        preload="auto">
+    </audio>
+
+    <audio
+        id="winSound"
+        src="sounds/win.mp3"
+        preload="auto">
+    </audio>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
